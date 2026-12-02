@@ -3653,6 +3653,24 @@ entries:
     version: 2.13.1
   clearblade-monitoring:
   - apiVersion: v2
+    created: "2026-12-02T15:10:04.723587392Z"
+    dependencies:
+    - condition: cb-monitoring.enabled
+      name: cb-monitoring
+      repository: file://charts/cb-monitoring
+      version: 4.1.1
+    - condition: cb-haproxy.enabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 4.1.1
+    description: ClearBlade IoT Enterprise monitoring
+    digest: cb971882313e1050b5aa1bbe1eb0e83acf03789426543ce5be98b5d177940af5
+    name: clearblade-monitoring
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-monitoring-4.1.1/clearblade-monitoring-4.1.1.tgz
+    version: 4.1.1
+  - apiVersion: v2
     created: "2026-09-14T18:54:39.305331122Z"
     dependencies:
     - condition: cb-monitoring.enabled
@@ -4156,4 +4174,4 @@ entries:
     urls:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-monitoring-2.13.0/clearblade-monitoring-2.13.0.tgz
     version: 2.13.0
-generated: "2026-11-13T15:33:26.29438232Z"
+generated: "2026-12-02T15:10:04.723891113Z"
