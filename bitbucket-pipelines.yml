@@ -1,0 +1,66 @@
+# Mirror helm-charts from Bitbucket (source of truth) to GitHub (public, read-only).
+#
+# Only main is mirrored (releases are cut from main only); pushing to it
+# triggers .github/workflows/chart-releaser.yml on GitHub.
+# Tags are NOT pushed: chart-releaser creates the <chart>-<version> tags on GitHub.
+# gh-pages is never touched: chart-releaser owns it on GitHub.
+# No --force, no --prune, no --mirror: GitHub history can only grow.
+#
+# Setup (Repository settings):
+#   Pipelines > SSH keys:   generate a key pair; add github.com to Known hosts.
+#   GitHub repo > Settings > Deploy keys: add that public key with "Allow write access".
+#   Repository variables:   GITHUB_MIRROR_URL = git@github.com:ClearBlade/helm-charts.git
+#                           (point it at a scratch repo first to test)
+
+image: atlassian/default-image:4
+
+definitions:
+  steps:
+    - step: &mirror-to-github
+        name: Mirror main to GitHub
+        clone:
+          depth: full          # pushing from a shallow clone can fail
+        script:
+          - |
+            set -euo pipefail
+            : "${GITHUB_MIRROR_URL:?repository variable GITHUB_MIRROR_URL not set}"
+            BRANCH="${BITBUCKET_BRANCH}"
+            case "$BRANCH" in
+              main) ;;
+              *) echo "Branch $BRANCH is not mirrored"; exit 0 ;;
+            esac
+
+            git remote add github "$GITHUB_MIRROR_URL"
+
+            # Skip if GitHub already has this commit (e.g. an older pipeline finishing
+            # after a newer one). Avoids spurious non-fast-forward failures.
+            if git fetch --no-tags github "refs/heads/$BRANCH:refs/remotes/github/$BRANCH" 2>/dev/null \
+               && git merge-base --is-ancestor "$BITBUCKET_COMMIT" "refs/remotes/github/$BRANCH"; then
+              echo "GitHub $BRANCH already contains $BITBUCKET_COMMIT, nothing to do"
+              exit 0
+            fi
+
+            # Plain push: rejected (and pipeline fails) if GitHub has diverged.
+            git push github "$BITBUCKET_COMMIT:refs/heads/$BRANCH"
+            echo "Mirrored $BRANCH @ $BITBUCKET_COMMIT to GitHub"
+
+pipelines:
+  branches:
+    main:
+      - step: *mirror-to-github
+
+  custom:
+    # Run manually (Pipelines > Run pipeline) to copy release tags created by
+    # chart-releaser on GitHub back into Bitbucket. Optional; adds tags only.
+    sync-tags-from-github:
+      - step:
+          name: Copy GitHub tags into Bitbucket
+          clone:
+            depth: full
+          script:
+            - |
+              set -euo pipefail
+              : "${GITHUB_MIRROR_URL:?repository variable GITHUB_MIRROR_URL not set}"
+              git remote add github "$GITHUB_MIRROR_URL"
+              git fetch --no-tags github 'refs/tags/*:refs/tags/*'
+              git push origin --tags
