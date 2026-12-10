@@ -628,6 +628,49 @@ entries:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-4.0.0/clearblade-iot-enterprise-4.0.0.tgz
     version: 4.0.0
   - apiVersion: v2
+    created: "2026-12-10T17:25:23.417257033Z"
+    dependencies:
+    - condition: cb-postgres.enabled
+      name: cb-postgres
+      repository: file://charts/cb-postgres
+      version: 4.0.0
+    - condition: global.haproxyEnabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 4.0.0
+    - name: clearblade
+      repository: file://charts/clearblade
+      version: 4.0.0
+    - name: cb-console
+      repository: file://charts/cb-console
+      version: 4.0.0
+    - name: cb-file-hosting
+      repository: file://charts/cb-file-hosting
+      version: 4.0.0
+    - condition: cb-redis.enabled
+      name: cb-redis
+      repository: file://charts/cb-redis
+      version: 4.0.0
+    - condition: global.iotCoreEnabled
+      name: cb-iotcore
+      repository: file://charts/cb-iotcore
+      version: 4.0.0
+    - condition: global.iaEnabled
+      name: cb-ia
+      repository: file://charts/cb-ia
+      version: 4.0.0
+    - condition: global.opsConsoleEnabled
+      name: cb-ops-console
+      repository: file://charts/cb-ops-console
+      version: 4.0.0
+    description: ClearBlade IoT Enterprise
+    digest: d427b648b8bb7ef1b2a32f338e2495db23a371843a96dcda8ddf19e2a18d09f5
+    name: clearblade-iot-enterprise
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-4.0.0-ha-patch/clearblade-iot-enterprise-4.0.0-ha-patch.tgz
+    version: 4.0.0-ha-patch
+  - apiVersion: v2
     created: "2026-07-09T14:55:56.751582864Z"
     dependencies:
     - condition: cb-postgres.enabled
@@ -1100,6 +1143,49 @@ entries:
     urls:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.7.3/clearblade-iot-enterprise-3.7.3.tgz
     version: 3.7.3
+  - apiVersion: v2
+    created: "2026-12-10T17:25:23.085248319Z"
+    dependencies:
+    - condition: cb-postgres.enabled
+      name: cb-postgres
+      repository: file://charts/cb-postgres
+      version: 3.7.3
+    - condition: global.haproxyEnabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 3.7.3
+    - name: clearblade
+      repository: file://charts/clearblade
+      version: 3.7.3
+    - name: cb-console
+      repository: file://charts/cb-console
+      version: 3.7.3
+    - name: cb-file-hosting
+      repository: file://charts/cb-file-hosting
+      version: 3.7.3
+    - condition: cb-redis.enabled
+      name: cb-redis
+      repository: file://charts/cb-redis
+      version: 3.7.3
+    - condition: global.iotCoreEnabled
+      name: cb-iotcore
+      repository: file://charts/cb-iotcore
+      version: 3.7.3
+    - condition: global.iaEnabled
+      name: cb-ia
+      repository: file://charts/cb-ia
+      version: 3.7.3
+    - condition: global.opsConsoleEnabled
+      name: cb-ops-console
+      repository: file://charts/cb-ops-console
+      version: 3.7.3
+    description: ClearBlade IoT Enterprise
+    digest: 14cfdc140812b21105aafffa161cb3d931a7287a7ed842815670c40c58e75541
+    name: clearblade-iot-enterprise
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.7.3-ha-patch/clearblade-iot-enterprise-3.7.3-ha-patch.tgz
+    version: 3.7.3-ha-patch
   - apiVersion: v2
     created: "2026-05-27T14:47:04.936890658Z"
     dependencies:
@@ -1895,6 +1981,53 @@ entries:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.16/clearblade-iot-enterprise-3.3.16.tgz
     version: 3.3.16
   - apiVersion: v2
+    created: "2026-12-10T17:25:22.520390389Z"
+    dependencies:
+    - condition: cb-postgres.enabled
+      name: cb-postgres
+      repository: file://charts/cb-postgres
+      version: 3.3.16
+    - condition: cb-haproxy.enabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 3.3.16
+    - name: clearblade
+      repository: file://charts/clearblade
+      version: 3.3.16
+    - name: cb-console
+      repository: file://charts/cb-console
+      version: 3.3.16
+    - name: cb-file-hosting
+      repository: file://charts/cb-file-hosting
+      version: 3.3.16
+    - condition: cb-redis.enabled
+      name: cb-redis
+      repository: file://charts/cb-redis
+      version: 3.3.16
+    - condition: global.iotCoreEnabled
+      name: cb-iotcore
+      repository: file://charts/cb-iotcore
+      version: 3.3.16
+    - condition: global.iaEnabled
+      name: cb-ia
+      repository: file://charts/cb-ia
+      version: 3.3.16
+    - condition: global.opsConsoleEnabled
+      name: cb-ops-console
+      repository: file://charts/cb-ops-console
+      version: 3.3.16
+    - condition: global.tilesEnabled
+      name: cb-tiles
+      repository: file://charts/cb-tiles
+      version: 3.3.16
+    description: ClearBlade IoT Enterprise
+    digest: bfb8edb5b3ea1f9d4e33766cc901d3c8ca3b0414fc3a50d8ccc8bcc58b3f1b46
+    name: clearblade-iot-enterprise
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.16-ha-patch/clearblade-iot-enterprise-3.3.16-ha-patch.tgz
+    version: 3.3.16-ha-patch
+  - apiVersion: v2
     created: "2026-02-25T21:00:50.673028354Z"
     dependencies:
     - condition: cb-postgres.enabled
@@ -2083,6 +2216,53 @@ entries:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.12/clearblade-iot-enterprise-3.3.12.tgz
     version: 3.3.12
   - apiVersion: v2
+    created: "2026-12-10T17:25:22.262333898Z"
+    dependencies:
+    - condition: cb-postgres.enabled
+      name: cb-postgres
+      repository: file://charts/cb-postgres
+      version: 3.3.12
+    - condition: cb-haproxy.enabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 3.3.12
+    - name: clearblade
+      repository: file://charts/clearblade
+      version: 3.3.12
+    - name: cb-console
+      repository: file://charts/cb-console
+      version: 3.3.12
+    - name: cb-file-hosting
+      repository: file://charts/cb-file-hosting
+      version: 3.3.12
+    - condition: cb-redis.enabled
+      name: cb-redis
+      repository: file://charts/cb-redis
+      version: 3.3.12
+    - condition: global.iotCoreEnabled
+      name: cb-iotcore
+      repository: file://charts/cb-iotcore
+      version: 3.3.12
+    - condition: global.iaEnabled
+      name: cb-ia
+      repository: file://charts/cb-ia
+      version: 3.3.12
+    - condition: global.opsConsoleEnabled
+      name: cb-ops-console
+      repository: file://charts/cb-ops-console
+      version: 3.3.12
+    - condition: global.tilesEnabled
+      name: cb-tiles
+      repository: file://charts/cb-tiles
+      version: 3.3.12
+    description: ClearBlade IoT Enterprise
+    digest: 5a3a22a6b6b90cb8e178a60613d14548bb65565e8dd6be2824768668543114d9
+    name: clearblade-iot-enterprise
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.12-ha-patch/clearblade-iot-enterprise-3.3.12-ha-patch.tgz
+    version: 3.3.12-ha-patch
+  - apiVersion: v2
     created: "2025-11-06T17:29:00.145477356Z"
     dependencies:
     - condition: cb-postgres.enabled
@@ -2211,6 +2391,49 @@ entries:
     urls:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.7/clearblade-iot-enterprise-3.3.7.tgz
     version: 3.3.7
+  - apiVersion: v2
+    created: "2026-12-10T17:25:22.786339008Z"
+    dependencies:
+    - condition: cb-postgres.enabled
+      name: cb-postgres
+      repository: file://charts/cb-postgres
+      version: 3.3.7
+    - condition: cb-haproxy.enabled
+      name: cb-haproxy
+      repository: file://charts/cb-haproxy
+      version: 3.3.7
+    - name: clearblade
+      repository: file://charts/clearblade
+      version: 3.3.7
+    - name: cb-console
+      repository: file://charts/cb-console
+      version: 3.3.7
+    - name: cb-file-hosting
+      repository: file://charts/cb-file-hosting
+      version: 3.3.7
+    - condition: cb-redis.enabled
+      name: cb-redis
+      repository: file://charts/cb-redis
+      version: 3.3.7
+    - condition: global.iotCoreEnabled
+      name: cb-iotcore
+      repository: file://charts/cb-iotcore
+      version: 3.3.7
+    - condition: global.iaEnabled
+      name: cb-ia
+      repository: file://charts/cb-ia
+      version: 3.3.7
+    - condition: global.opsConsoleEnabled
+      name: cb-ops-console
+      repository: file://charts/cb-ops-console
+      version: 3.3.7
+    description: ClearBlade IoT Enterprise
+    digest: 473e0d7a300dfb85b3e6261de163ffb9753e7bd0d5fe2ffd964d88c3f129da85
+    name: clearblade-iot-enterprise
+    type: application
+    urls:
+    - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-iot-enterprise-3.3.7-ha-patch/clearblade-iot-enterprise-3.3.7-ha-patch.tgz
+    version: 3.3.7-ha-patch
   - apiVersion: v2
     created: "2025-09-17T14:54:20.062679384Z"
     dependencies:
@@ -4174,4 +4397,4 @@ entries:
     urls:
     - https://github.com/ClearBlade/helm-charts/releases/download/clearblade-monitoring-2.13.0/clearblade-monitoring-2.13.0.tgz
     version: 2.13.0
-generated: "2026-12-02T15:10:04.723891113Z"
+generated: "2026-12-10T17:25:23.693043278Z"
