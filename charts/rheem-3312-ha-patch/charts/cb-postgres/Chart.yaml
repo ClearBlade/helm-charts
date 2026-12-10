@@ -1,0 +1,5 @@
+apiVersion: v2
+description: ClearBlade IoT Enterprise - Postgres
+name: cb-postgres
+type: application
+version: 3.3.12

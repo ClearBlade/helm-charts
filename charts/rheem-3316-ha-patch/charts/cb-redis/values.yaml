@@ -1,0 +1,10 @@
+enabled: true
+highAvailability: false
+monitoringEnabled: false
+image: redis
+imageTag: 7.2.4-alpine
+requestCPU: 1
+requestMemory: 8G
+limitCPU: 1
+limitMemory: 8G
+maxClients: 65000

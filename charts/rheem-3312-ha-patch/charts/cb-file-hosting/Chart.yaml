@@ -1,0 +1,5 @@
+apiVersion: v2
+description: ClearBlade IoT Enterprise - File Hosting
+name: cb-file-hosting
+type: application
+version: 3.3.12

@@ -1,0 +1,188 @@
+{{- if not .Values.global.predefinedNamespace }}
+kind: Namespace
+apiVersion: v1  
+metadata:
+  name: {{ default "clearblade" .Values.global.namespace }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: namespace-isolation
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Same namespace: all pod-to-pod
+    - from:
+      - podSelector: {}
+    # Monitoring namespace: Prometheus scraping metric endpoints
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: {{ default "monitoring" .Values.global.monitoringNamespace }}
+    # External traffic: LoadBalancer clients, GKE health checks
+    # Excludes RFC1918 to block cross-namespace pod traffic
+    - from:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+          except:
+          - 10.0.0.0/8
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+    {{- if .Values.global.customAllowedCIDRs }}
+    # Custom allowed CIDR blocks (e.g. VPN bridges, other deployments)
+    {{- range .Values.global.customAllowedCIDRs }}
+    - from:
+      - ipBlock:
+          cidr: {{ . }}
+    {{- end }}
+    {{- end }}
+    {{- if .Values.global.dynamicVolumes }}
+    # CNPG operator needs direct access to manage PostgreSQL pods
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: cnpg-system
+    {{- end }}
+  egress:
+    # Same namespace: all pod-to-pod
+    - to:
+      - podSelector: {}
+    # Monitoring namespace
+    - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: {{ default "monitoring" .Values.global.monitoringNamespace }}
+    # DNS resolution via kube-system
+    - to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+      ports:
+      - protocol: UDP
+        port: 53
+      - protocol: TCP
+        port: 53
+    # All external: cloud APIs, managed DBs, license servers, image registries, API server
+    - to:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: restrict-discovery
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["services", "endpoints"]
+    verbs: ["get", "watch", "list"]
+    resourceNames: []  # Prevents access to all services unless explicitly named
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: restrict-discovery-binding
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+subjects:
+  - kind: Group
+    name: system:serviceaccounts:{{ default "clearblade" .Values.global.namespace }}
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: restrict-discovery
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: postgres-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: cb-postgres
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: redis-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: cb-redis
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cb-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: {{ add .Values.clearblade.blueReplicas .Values.clearblade.greenReplicas}}
+  selector:
+    matchLabels:
+      app: clearblade
+---
+{{- if .Values.global.haproxyEnabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: hap-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: {{ index .Values "cb-haproxy" "replicas" }}
+  selector:
+    matchLabels:
+      app: cb-haproxy
+---
+{{- end }}
+{{- if .Values.global.iotcoreEnabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: iotcore-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: cb-iotcore
+---
+{{- end }}
+{{- if .Values.global.iaEnabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: ia-pdb
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: cb-ia
+---
+{{- end }}
+{{- if .Values.global.pgBouncerEnabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cb-pgbouncer
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+  labels:
+    app: cb-pgbouncer
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: cb-pgbouncer
+{{- end }}

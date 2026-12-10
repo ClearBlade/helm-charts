@@ -1,0 +1,43 @@
+apiVersion: v2
+dependencies:
+- condition: cb-postgres.enabled
+  name: cb-postgres
+  repository: file://charts/cb-postgres
+  version: 3.3.12
+- condition: cb-haproxy.enabled
+  name: cb-haproxy
+  repository: file://charts/cb-haproxy
+  version: 3.3.12
+- name: clearblade
+  repository: file://charts/clearblade
+  version: 3.3.12
+- name: cb-console
+  repository: file://charts/cb-console
+  version: 3.3.12
+- name: cb-file-hosting
+  repository: file://charts/cb-file-hosting
+  version: 3.3.12
+- condition: cb-redis.enabled
+  name: cb-redis
+  repository: file://charts/cb-redis
+  version: 3.3.12
+- condition: global.iotCoreEnabled
+  name: cb-iotcore
+  repository: file://charts/cb-iotcore
+  version: 3.3.12
+- condition: global.iaEnabled
+  name: cb-ia
+  repository: file://charts/cb-ia
+  version: 3.3.12
+- condition: global.opsConsoleEnabled
+  name: cb-ops-console
+  repository: file://charts/cb-ops-console
+  version: 3.3.12
+- condition: global.tilesEnabled
+  name: cb-tiles
+  repository: file://charts/cb-tiles
+  version: 3.3.12
+description: ClearBlade IoT Enterprise
+name: clearblade-iot-enterprise
+type: application
+version: 3.3.12-ha-patch

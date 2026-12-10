@@ -1,0 +1,5 @@
+apiVersion: v2
+description: ClearBlade IoT Enterprise - ClearBlade Developer Console
+name: cb-console
+type: application
+version: 4.0.0

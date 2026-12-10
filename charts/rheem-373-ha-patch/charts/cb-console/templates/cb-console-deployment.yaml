@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cb-console
+  namespace: {{ default "clearblade" .Values.global.namespace }}
+  labels:
+    app: cb-console
+spec:
+  selector:
+    matchLabels:
+      app: cb-console
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: cb-console
+        app.kubernetes.io/name: managed-prom
+    spec:
+      {{- if .Values.global.imagePullerSecret }}
+      imagePullSecrets:
+        - name: gcr-json-key
+      {{- end }}
+      tolerations:
+      - key: node.kubernetes.io/not-ready
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 0
+      - key: node.kubernetes.io/unreachable
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 0
+      containers:
+        - name: cb-console
+          {{- if .Values.imageURL }}
+          image: "{{- .Values.imageURL }}"
+          {{- else }}
+          image: "gcr.io/api-project-320446546234/cb_console:{{ .Values.global.enterpriseConsoleVersion }}"
+          {{- end }}
+          command:  ["cb_console"]
+          args: [
+            {{- include "cb-console.platformURL" . | indent 12 }},
+            {{- include "cb-console.wsMqttMessagingURL" . | indent 12 }},
+            {{- include "cb-console.wsMqttMessagingPort" . | indent 12 }},
+            "-checkCert=true"
+          ]
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: {{ .Values.requestMemory }}
+              cpu: {{ .Values.requestCPU }}
+            limits:
+              cpu: {{ .Values.limitCPU }}
+              memory: {{ .Values.limitMemory }}
+      {{- if .Values.global.tolerations }}
+      tolerations:
+{{ .Values.global.tolerations | toYaml | indent 6 }}
+      {{- end }}
+      {{- if .Values.nodeSelector }}
+      nodeSelector:
+        {{ .Values.nodeSelector }}
+      {{- else if .Values.global.nodeSelector }}
+      nodeSelector:
+        {{ .Values.global.nodeSelector }}
+      {{- end }}

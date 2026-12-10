@@ -1,0 +1,5 @@
+apiVersion: v2
+description: ClearBlade IoT Enterprise - ClearBlade Node
+name: clearblade
+type: application
+version: 3.3.12
