@@ -125,3 +125,6 @@ ClearBlade: The `clearblade.toml` file now generates a `[Listeners]` section unl
 ## [4.3.1] - 2026-10-29
 
 Postgres: Renamed `global.postgresMemoryLimitMB` to `global.postgresMemoryLimitGB`. Values files using the old key must be updated to specify the memory limit in gigabytes instead of megabytes.
+## [4.4.0] - 2026-12-18
+
+IA: The new `cb-ia.credentials.masterReaderCreds` value, or a `masterReaderCreds` key in the IA secret (gsm/asm), gives the IA sidecar read-only credentials for the master component catalog, passed as `-master-system-reader-creds`. It requires IA 6.0.0 or later: a 5.x IA sidecar doesn't know the flag and exits, so leave it unset on 5.x. With `credentialsSource: values` the file is written only when the value is set.
