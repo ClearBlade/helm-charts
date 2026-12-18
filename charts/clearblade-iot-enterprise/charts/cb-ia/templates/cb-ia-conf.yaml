@@ -11,5 +11,9 @@ stringData:
   ia-files-bucket-set.json: {{ .Values.credentials.iaFilesBucketSet | toJson | quote }}
   ia-images-bucket-set.json: {{ .Values.credentials.iaImagesBucketSet | toJson | quote }}
   mailgun.json: {{ .Values.credentials.mailgun | toJson | quote }}
+  {{- /* Only when set: a 5.x ia-sidecar doesn't know -master-system-reader-creds and exits if the file exists. */}}
+  {{- with .Values.credentials.masterReaderCreds }}
+  master-system-reader-creds.json: {{ . | toJson | quote }}
+  {{- end }}
   twilio.json: {{ .Values.credentials.twilio | toJson | quote }}
 {{- end }}
