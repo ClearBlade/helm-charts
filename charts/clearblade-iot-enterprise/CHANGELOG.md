@@ -128,3 +128,7 @@ Postgres: Renamed `global.postgresMemoryLimitMB` to `global.postgresMemoryLimitG
 ## [4.4.0] - 2026-12-18
 
 IA: The new `cb-ia.credentials.masterReaderCreds` value, or a `masterReaderCreds` key in the IA secret (gsm/asm), gives the IA sidecar read-only credentials for the master component catalog, passed as `-master-system-reader-creds`. It requires IA 6.0.0 or later: a 5.x IA sidecar doesn't know the flag and exits, so leave it unset on 5.x. With `credentialsSource: values` the file is written only when the value is set.
+
+## [4.4.1] - 2027-01-01
+
+Console Updates: New optional value `cb-console.otaUpdatesEnabled` (default `true`). Set it to `false` to stop the console pulling over-the-air updates and serve only the version built into its image. Changing it restarts cb-console only.
