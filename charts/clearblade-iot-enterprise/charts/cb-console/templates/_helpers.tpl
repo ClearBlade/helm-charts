@@ -39,6 +39,19 @@ Create websocket messagingPort flag arg
 {{- end }}
 
 {{/*
+Create releaseManifestURL flag arg, rendered only when OTA updates are turned off.
+An empty URL makes the console serve only the bundle built into its image.
+Consoles without the updater exit on the unknown flag, so it is limited to versions that have it.
+*/}}
+{{- define "cb-console.releaseManifestURL" -}}
+{{- if not .Values.otaUpdatesEnabled }}
+{{- if semverCompare ">=2025.4.23-0 <2025.5.0-0 || >=2026.1.12-0 <2026.2.0-0 || >=2026.2.3-0" (toString .Values.global.enterpriseConsoleVersion) }}
+"-releaseManifestURL=",
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.

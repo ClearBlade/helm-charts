@@ -41,6 +41,7 @@ spec:
             {{- include "cb-console.platformURL" . | indent 12 }},
             {{- include "cb-console.wsMqttMessagingURL" . | indent 12 }},
             {{- include "cb-console.wsMqttMessagingPort" . | indent 12 }},
+            {{- include "cb-console.releaseManifestURL" . | indent 12 }}
             "-checkCert=true"
           ]
           ports:

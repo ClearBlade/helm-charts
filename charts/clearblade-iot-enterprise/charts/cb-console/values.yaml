@@ -5,3 +5,6 @@ limitMemory: 1G
 adminIoTDisk: false
 volumeHandle:
 storageSize: 10Gi
+# Hourly over-the-air console updates. Set to false to serve only the console built into the image.
+# Has no effect on console versions without the updater (before 2025.4.23, 2026.1.12 and 2026.2.3).
+otaUpdatesEnabled: true
